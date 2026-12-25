@@ -1,0 +1,637 @@
+<!doctype html>
+<!-- OLHO_NO_PODER_EDICAO=2026-12-25T09:57-03:00 -->
+<!-- OLHO_NO_PODER_APP_VERSION=1.7 code 8 OLHO_NO_PODER_APP_VERSION_CODE=8 OLHO_NO_PODER_APP_DOWNLOAD_URL=https://muse.ai/files/1543316708863347/1749697283457024/d6u4gcrfr6wqpvrb09ty1hua/OlhoNoPoder-v1.7.apk -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Olho no Poder: notícias verificadas, boas e ruins, sobre políticos, tributos, gasolina e greves no Brasil, em linguagem simples. Em cada ficha: quem paga, quem ganha e o efeito no bolso de quem ganha pouco, separando suspeita de condenação, com fonte e data.">
+<meta name="olho-no-poder-app-version" content="1.7">
+<meta name="olho-no-poder-app-version-code" content="8">
+<meta name="olho-no-poder-app-download-url" content="https://muse.ai/files/1543316708863347/1749697283457024/d6u4gcrfr6wqpvrb09ty1hua/OlhoNoPoder-v1.7.apk">
+<script type="application/json" id="olho-no-poder-app">{"appVersion":"1.7","appVersionCode":8,"appDownloadUrl":"https://muse.ai/files/1543316708863347/1749697283457024/d6u4gcrfr6wqpvrb09ty1hua/OlhoNoPoder-v1.7.apk"}</script>
+<link rel="icon" href="data:,">
+<title>Olho no Poder — fiscalização cidadã: políticos, tributos, gasolina e greves no Brasil</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b0e14;--card:#161c28;--card2:#1d2536;--txt:#f2f5fa;--mut:#a7b2c4;--yel:#ffc93c;--grn:#3ddc84;--red:#ff7a7a;--blu:#5ec8ff;--line:#26304a}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;margin:8px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--yel);font-weight:700;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 18px;font-size:1.05rem}
+h2{font-size:1.35rem;margin:34px 0 10px}
+h3{margin:0 0 6px;font-size:1.12rem;line-height:1.3}
+p{margin:0 0 10px}
+a{color:var(--yel)}
+.btn{display:inline-block;background:var(--yel);color:#141414;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:14px;font-size:1.05rem;min-height:48px}
+.btn2{display:inline-block;background:var(--card2);color:var(--txt);font-weight:700;text-decoration:none;padding:14px 20px;border-radius:14px;min-height:48px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.aviso{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mut);margin:16px 0}
+.aviso b{color:var(--txt)}
+.aviso ul{margin:8px 0 0;padding-left:20px}
+.aviso li{margin-bottom:6px}
+.mut{color:var(--mut)}
+label{display:block;font-weight:700;margin:12px 0 6px}
+select{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:1.05rem;min-height:52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card .nome{color:var(--mut);font-size:.9rem}
+.card .val{font-size:1.5rem;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.noticia{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.data{color:var(--yel);font-weight:800;font-size:.95rem;margin-bottom:4px}
+.tags{color:var(--mut);font-size:.88rem;margin-bottom:8px}
+.defesa{background:var(--card2);border-radius:12px;padding:12px 14px;margin:10px 0}
+.defesa p:last-child{margin:0}
+.defesa b.lbl{display:block;color:var(--yel);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.ficha p{margin:0 0 8px}
+.fonte{font-size:.92rem;color:var(--mut);margin:12px 0}
+.bad{color:var(--red);font-weight:700}.good{color:var(--grn);font-weight:700}.mix{color:var(--yel);font-weight:700}.inv{color:var(--blu);font-weight:700}
+button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+#pullHint{color:var(--yel);font-weight:700}
+.guia h3{margin-top:22px}
+.guia h3:first-child{margin-top:0}
+.exemplo{background:var(--card2);border-radius:12px;padding:14px 16px;margin:12px 0}
+.exemplo p:last-child{margin:0}
+.icms-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:14px 0}
+.icms-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.icms-item .uf{color:var(--mut);font-weight:800}
+.icms-item .pct{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.icms-item.destaque{border-color:var(--yel)}
+.icms-item.destaque .pct{color:var(--yel)}
+.linha-tempo{margin:12px 0;padding-left:20px}
+.linha-tempo li{margin-bottom:8px}
+footer{color:var(--mut);font-size:.9rem;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body data-app-version="1.7" data-app-version-code="8" data-app-download-url="https://muse.ai/files/1543316708863347/1749697283457024/d6u4gcrfr6wqpvrb09ty1hua/OlhoNoPoder-v1.7.apk">
+<p hidden aria-hidden="true">OLHO_NO_PODER_APP_VERSION=1.7 OLHO_NO_PODER_APP_VERSION_CODE=8 code 8 OLHO_NO_PODER_APP_DOWNLOAD_URL=https://muse.ai/files/1543316708863347/1749697283457024/d6u4gcrfr6wqpvrb09ty1hua/OlhoNoPoder-v1.7.apk</p>
+<main>
+<h1>Olho no Poder</h1>
+<p class="sub">Sexta-feira, 25/12/2026 — Natal · guia de impostos incluído</p>
+<div class="aviso" style="border-color:var(--yel)"><p style="margin:0"><b>Hoje é sexta-feira, 25/12/2026, Natal.</b> Feliz Natal. Hoje não há pregão na B3 e não entrou fato novo verificado de hoje nesta edição: ficam na tela as <b>fichas verificadas da edição de quinta-feira, 24/12/2026</b>, cada uma com a sua fonte e a sua data bem visíveis. Notícia de ontem não é mostrada como se fosse de hoje.</p></div>
+<p class="lead">Notícias verificadas, boas e ruins, sobre políticos, tributos, gasolina e greves no Brasil, em linguagem simples. Em cada ficha: quem paga, quem ganha e o efeito no bolso de quem ganha pouco — separando suspeita de condenação, com fonte e data. E, fechado aqui dentro, o guia completo: o que é alíquota, ICMS, PIS, Cofins, CBS, IBS e ISS, quanto vale cada um, a alíquota de cada estado e como tudo isso pesa nos mais pobres — o consumidor final, que paga no preço — com exemplos em reais.</p>
+<div class="aviso" id="conferencia" aria-live="polite">
+<p style="margin:0 0 8px"><b>Edição na tela:</b> sexta-feira, 25/12/2026, Natal, com o guia de alíquota, ICMS, PIS, Cofins, CBS, IBS e ISS preservado inteiro dentro da página (horário de Brasília). <b>Fichas verificadas mantidas da edição de 24/12/2026</b> (não são de hoje): salário mínimo de 2027 oficializado em R$ 1.743, reforma tributária só cobrando CBS e IBS a partir de 01/03/2027, imposto sobre exportação de petróleo prorrogado, indiciamento de Paulo Guedes e mais 14 pela PF (com a defesa no começo da ficha), indulto de Natal, greve de ônibus que continua em Macapá (AP) e trégua de Natal nos ônibus em Uberaba (MG) e na Grande Florianópolis (SC).</p>
+<p style="margin:0 0 8px"><b>Última conferência:</b> <span id="ultimaConf">conferindo agora, ao abrir…</span></p>
+<p style="margin:0 0 12px" id="statusConf">Esta página confere ao abrir, ao puxar para atualizar, no botão abaixo e a cada 5 minutos enquanto estiver aberta, se saiu uma edição nova verificada. Conferir não garante notícia nova: se não houver fato novo com fonte conferida, fica a última edição, com a data dela bem visível. Notícia de ontem nunca é mostrada como se fosse de hoje.</p>
+<button type="button" id="btnConferir">Conferir agora</button>
+<span class="mut" id="proximaConf" style="margin-left:8px"></span>
+<p id="pullHint" hidden style="margin:10px 0 0"></p>
+</div>
+
+<div class="aviso"><b>Resumo de sexta-feira, 25/12/2026, Natal — com as fichas verificadas de 24/12/2026, o que mexe no seu bolso:</b>
+<ul>
+<li>Hoje é <b>Natal, sexta-feira, 25/12/2026, e não há pregão na B3</b>: não há fechamento de bolsa para mostrar, e a gente não inventa número de bolsa. Sem fato novo verificado de hoje, ficam as fichas de 24/12/2026, com fonte e data.</li>
+<li>O salário mínimo de 2027 foi <b>oficializado em R$ 1.743</b> por mês a partir de 01/01/2027: são <b>R$ 122 a mais</b> do que os R$ 1.621 de 2026. Quem ganha com isso: quem recebe salário mínimo, benefício do INSS no piso, BPC, abono e seguro-desemprego. Quem paga: quem emprega, o INSS e a União — e a contribuição do MEI também sobe.</li>
+<li>A reforma tributária <b>só cobra CBS e IBS a partir de 01/03/2027</b>. Em janeiro e fevereiro, o destaque na nota é só teste, sem cobrança, e a <b>devolução (cashback) para família do CadÚnico também só vale para compras a partir de março</b>. Ou seja: nada muda no preço por causa da reforma no começo do ano, mas o alívio para a família pobre também demora.</li>
+<li>O imposto de <b>12% sobre a exportação de petróleo</b> foi prorrogado por mais 60 dias a partir de 01/01/2027, com a justificativa oficial de segurar o combustível aqui dentro. Quem paga é a exportadora de petróleo; se isso segurar o diesel, ajuda quem depende de frete e ônibus — sem garantia de queda na bomba.</li>
+<li>Do outro lado, a <b>isenção federal da gasolina e do etanol</b> e a <b>subvenção do diesel</b> vencem no fim de dezembro, <b>sem renovação anunciada até a edição de 24/12/2026</b>. Se acabarem sem substituto, podem pressionar o preço na bomba, a passagem e a comida.</li>
+<li>Nos ônibus: <b>trégua de Natal em Uberaba (MG) e na Grande Florianópolis (SC)</b>, com ônibus circulando nas festas. Mas em <b>Macapá (AP) a greve continua</b>, com parte da frota parada mesmo depois do acordo — quem paga é o passageiro pobre, esperando mais ou pagando carro por aplicativo.</li>
+</ul>
+<p style="margin:10px 0 0">Traduzindo: Natal com salário mínimo de R$ 1.743 confirmado para janeiro e reforma tributária empurrada para março, mas com o combustível dependendo de decisões que vencem no fim do mês. Sem culpar ninguém sem prova: cada ficha abaixo mostra quem paga, quem ganha e o efeito em quem ganha pouco, com fonte e data.</p></div>
+
+<div class="aviso"><b>Antes de baixar, leia isto: o aviso do Android não quer dizer vírus.</b>
+<p style="margin-top:8px">Ao instalar, o celular pode avisar que o aplicativo é <b>desconhecido ou prejudicial</b>. Isso acontece porque ele ainda não está na Play Store — não porque seja vírus. É o aviso padrão do Android para aplicativo baixado fora da loja.</p>
+<p>O Olho no Poder <b>não pede senha, CPF, cartão nem código</b> e <b>não coleta dados pessoais</b>. Ele usa só internet, notificação e a permissão para instalar a própria atualização. Se qualquer cópia pedir dinheiro, senha ou código, não é a nossa: é golpe.</p>
+<p>Baixe <b>só deste site oficial</b>. Se aparecer o aviso do Android, toque em <b>Mais detalhes</b> e depois em <b>Instalar assim mesmo</b>. Fora da Play Store <b>não há atualização automática silenciosa</b>: quando sair versão nova, você baixa por esta página e <b>instala por cima</b> da versão que já tem, sem precisar desinstalar.</p>
+<p style="margin:0">A segurança do site e do aplicativo é conferida pelo gerente Muse a cada atualização. Isso é cuidado de verdade, sem promessa falsa: nenhum aplicativo é impossível de hackear, e aqui ninguém promete antivírus milagroso.</p></div>
+<div class="row">
+<a class="btn" href="https://muse.ai/files/1543316708863347/1749697283457024/d6u4gcrfr6wqpvrb09ty1hua/OlhoNoPoder-v1.7.apk">⬇ Baixar / atualizar — versão 1.7</a>
+<a class="btn2" href="#noticias">Ver as notícias</a>
+<a class="btn2" href="#impostos">Entender alíquota, ICMS, PIS, Cofins, CBS, IBS e ISS</a>
+</div>
+<p class="mut" style="margin-top:8px">Android · <strong>versão 1.7, a mais recente</strong> · grátis, sem cadastro. Este link temporário de download vale até <strong>27/12/2026 às 09h57</strong> (horário de Brasília); qualquer pessoa com o link baixa. Fora da Play Store não há atualização automática silenciosa: baixa e instala por cima, sem desinstalar. Baixe só por esta página: cópia pedindo dinheiro ou senha é golpe.</p>
+
+<div class="aviso"><b>Suspeita não é condenação.</b> Em cada notícia, a situação jurídica e a defesa ou posição dos lados vêm logo no começo, antes do resto. Se não há notícia verificada de um estado nesta edição, a gente diz que não há — nunca inventa notícia, preço ou repórter.</div>
+
+<h2>Seu estado</h2>
+<p class="mut">Começamos por <strong>Minas Gerais</strong>. Troque para o seu estado e veja a gasolina na capital dele e as notícias verificadas dele, mais o que é do Brasil todo e atinge todo mundo.</p>
+<label for="selEstado">Seu estado</label>
+<select id="selEstado"></select>
+<div id="painelEstado" aria-live="polite"></div>
+<p style="margin-top:14px"><strong>Média do Brasil (ANP):</strong> gasolina comum <strong>R$ 6,45</strong> o litro, queda de 0,15% na semana; etanol hidratado <strong>R$ 4,38</strong>, alta de 0,23%; diesel B S10 <strong>R$ 7,05</strong>, queda de 0,84%; botijão GLP P-13 <strong>R$ 116,06</strong>, alta de 0,38%.</p>
+<p class="mut">Sem dado novo da ANP hoje, 25/12/2026, Natal — o levantamento da semana de 20/12 a 26/12/2026 ainda não foi publicado —, fica datado o último: <strong>semana de 13/12 a 19/12/2026</strong>. É <strong>média datada do Brasil</strong>, não preço de hoje em cada posto ou estado. Leitura simples daquela semana: gasolina e diesel aliviaram um pouco na média nacional, o etanol subiu pouco e o botijão continuava pesando, acima de R$ 116 na média do país. Em Belo Horizonte, o botijão tinha subido 4,03% na semana — atenção para quem mora em Minas.</p>
+<p class="fonte">Preços médios oficiais da ANP, edição nº 51/2026, levantamento da semana de 13/12 a 19/12/2026. São <strong>médias dos postos pesquisados</strong>, não preço único: cada posto cobra o seu. Fonte: ANP. Os valores por estado são a <strong>média da capital</strong>, como referência — não é a média do estado inteiro, nem preço de um posto só: compare antes de abastecer. Conferir na fonte: <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arq-sintese-semanal/2026/sintese-precos-51.pdf" target="_blank" rel="noopener">síntese semanal da ANP em PDF</a> · <a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/sintese-semanal-do-comportamento-dos-precos-dos-combustiveis" target="_blank" rel="noopener">página da síntese na ANP</a>.</p>
+
+<h2 id="impostos">Imposto sem economês: alíquota, ICMS, PIS, Cofins, CBS, IBS e ISS</h2>
+<p class="mut">Guia fechado aqui dentro, conferido em 22/12/2026, com o acréscimo confirmado pela Receita Federal em 24/12/2026 (janeiro e fevereiro de 2027 são só teste na nota, sem cobrança de CBS e IBS). Não precisa sair do aplicativo para entender: o que é cada um, quanto vale, quem paga, como prejudica os mais pobres e o que muda com a reforma tributária.</p>
+<div class="noticia guia">
+<h3>1 · O que é alíquota?</h3>
+<p><b>Alíquota é o percentual do imposto.</b> É a fatia que o governo tira de cada compra, salário ou serviço, conforme a regra de cada tributo. Quando você lê “alíquota de 18%”, leia assim: <b>de cada R$ 100, R$ 18 são imposto</b> e R$ 82 são o preço sem esse imposto.</p>
+<div class="exemplo">
+<p><b>Exemplo simples, com a alíquota geral de Minas Gerais:</b> um produto de <b>R$ 100</b> na prateleira, tributado pela regra geral de <b>18%</b>, já traz <b>R$ 18 de ICMS embutidos</b> no preço. Você não paga R$ 100 + R$ 18: o imposto já está dentro dos R$ 100. É por isso que ele é chamado de imposto <b>“por dentro”</b> e muita gente paga sem perceber.</p>
+<p>Se a alíquota sobe de 18% para 20%, no mesmo produto de R$ 100 o imposto embutido passa de R$ 18 para R$ 20. Ou o preço sobe, ou a loja aperta a margem — no fim, quem sente é quem compra.</p>
+</div>
+<div class="exemplo">
+<p><b>Exemplo do dia a dia:</b> o João foi ao supermercado e comprou um <b>pacote de batata congelada para fritar</b>, por <b>R$ 10,00</b>. Vamos supor, só para fazer a conta, um ICMS de <b>18%</b> nesse pacote — a alíquota geral de Minas Gerais e de São Paulo em 2026.</p>
+<p>A conta é assim: 18% de R$ 10,00 = <b>R$ 1,80</b>. Ou seja, dentro dos R$ 10,00 que o João pagou no caixa, <b>R$ 1,80 são ICMS</b> e os outros <b>R$ 8,20</b> são o preço do produto sem esse imposto. O João não pagou R$ 10,00 + R$ 1,80: o imposto já estava escondido dentro do preço da prateleira.</p>
+<p><b>Atenção:</b> esse é um exemplo ilustrativo, com a conta conferida, para você enxergar o imposto dentro do preço. A alíquota real da batata congelada <b>varia por estado e por produto</b>: cada estado tem a sua regra, e alimento pode ter alíquota própria, benefício ou redução. Para saber o imposto exato de uma compra, olhe a nota fiscal e a regra do seu estado — a tabela deste guia mostra a alíquota geral de cada estado.</p>
+</div>
+<p><b>Quanto a alíquota está hoje?</b> Depende do tributo e do produto. No ICMS, a alíquota geral dos estados em 2026 vai de <b>17% a 23%</b> (tabela completa abaixo). No IBS e na CBS da reforma, os números de hoje são outros e estão na parte 5 deste guia. Alíquota não é preço: é o percentual. Preço final também depende de custo, lucro, frete e outros tributos.</p>
+
+<h3>2 · O que é o ICMS?</h3>
+<p><b>ICMS é o Imposto sobre Circulação de Mercadorias e Serviços.</b> É um imposto <b>dos estados</b>: cada estado fixa a sua alíquota em lei própria. Ele entra no preço de quase tudo que você compra — comida industrializada, roupa, celular, remédio fora das listas de benefício — e também em serviços como energia elétrica, telefone e internet, transporte entre cidades e entre estados e combustíveis, cada um com regra própria.</p>
+<p><b>Quem recolhe e quem paga são pessoas diferentes.</b> A loja ou a empresa recolhe o ICMS para o estado, mas o dinheiro sai do preço que <b>você</b> paga no caixa. Por isso o ICMS é um imposto sobre o consumo: ele não pergunta quanto você ganha. Rico e pobre pagam o mesmo percentual no mesmo produto.</p>
+<p>Três cuidados para não ser enganado com número solto:</p>
+<ul class="linha-tempo">
+<li><b>Alíquota geral (ou modal)</b> é a regra para a mercadoria sem alíquota própria na lei do estado. É a da tabela abaixo.</li>
+<li><b>Produto específico pode ter outra alíquota</b> — maior ou menor. Combustível, energia, bebida e itens de cesta básica têm tratamentos próprios em cada estado. Então a tabela mostra a regra geral, não o imposto exato de cada item da sua compra.</li>
+<li><b>Alguns estados somam um adicional</b> para fundo de combate à pobreza em parte das operações. No Rio de Janeiro, são 20% de ICMS + 2% desse fundo = <b>22% de carga geral</b>. Nos outros estados, esse adicional não entra em tudo: não some automaticamente.</li>
+</ul>
+<p>Quando a mercadoria sai de um estado para outro, vale a <b>alíquota interestadual</b>, igual no país inteiro e fixada pelo Senado: <b>12%</b> como regra geral; <b>7%</b> quando sai do Sul ou do Sudeste (exceto Espírito Santo) para o Norte, o Nordeste, o Centro-Oeste e o Espírito Santo; e <b>4%</b> para produto importado ou com mais de 40% de conteúdo importado. A diferença para a alíquota do estado de destino é o chamado DIFAL, que aparece muito em compra pela internet de outro estado.</p>
+
+<h3>3 · Quanto o ICMS está em cada estado (2026)</h3>
+<p>Alíquota geral interna de cada estado e do Distrito Federal, vigente em 2026. <b>Minas Gerais, onde começamos, está em 18%.</b> A menor é 17% (Espírito Santo, Mato Grosso, Mato Grosso do Sul, Rio Grande do Sul e Santa Catarina) e a maior é 23% (Maranhão). A mudança mais recente foi a de Alagoas, que subiu de 19% para 20,5% em 1º/04/2026.</p>
+<div class="icms-lista" aria-label="Alíquota geral do ICMS por estado em 2026">
+<div class="icms-item"><span>Acre <span class="uf">AC</span></span><span class="pct">19%</span></div>
+<div class="icms-item"><span>Alagoas <span class="uf">AL</span></span><span class="pct">20,5%</span></div>
+<div class="icms-item"><span>Amapá <span class="uf">AP</span></span><span class="pct">18%</span></div>
+<div class="icms-item"><span>Amazonas <span class="uf">AM</span></span><span class="pct">20%</span></div>
+<div class="icms-item"><span>Bahia <span class="uf">BA</span></span><span class="pct">20,5%</span></div>
+<div class="icms-item"><span>Ceará <span class="uf">CE</span></span><span class="pct">20%</span></div>
+<div class="icms-item"><span>Distrito Federal <span class="uf">DF</span></span><span class="pct">20%</span></div>
+<div class="icms-item"><span>Espírito Santo <span class="uf">ES</span></span><span class="pct">17%</span></div>
+<div class="icms-item"><span>Goiás <span class="uf">GO</span></span><span class="pct">19%</span></div>
+<div class="icms-item"><span>Maranhão <span class="uf">MA</span></span><span class="pct">23%</span></div>
+<div class="icms-item"><span>Mato Grosso <span class="uf">MT</span></span><span class="pct">17%</span></div>
+<div class="icms-item"><span>Mato Grosso do Sul <span class="uf">MS</span></span><span class="pct">17%</span></div>
+<div class="icms-item destaque"><span>Minas Gerais <span class="uf">MG</span></span><span class="pct">18%</span></div>
+<div class="icms-item"><span>Pará <span class="uf">PA</span></span><span class="pct">19%</span></div>
+<div class="icms-item"><span>Paraíba <span class="uf">PB</span></span><span class="pct">20%</span></div>
+<div class="icms-item"><span>Paraná <span class="uf">PR</span></span><span class="pct">19,5%</span></div>
+<div class="icms-item"><span>Pernambuco <span class="uf">PE</span></span><span class="pct">20,5%</span></div>
+<div class="icms-item"><span>Piauí <span class="uf">PI</span></span><span class="pct">22,5%</span></div>
+<div class="icms-item"><span>Rio de Janeiro <span class="uf">RJ</span></span><span class="pct">20% + 2%</span></div>
+<div class="icms-item"><span>Rio Grande do Norte <span class="uf">RN</span></span><span class="pct">20%</span></div>
+<div class="icms-item"><span>Rio Grande do Sul <span class="uf">RS</span></span><span class="pct">17%</span></div>
+<div class="icms-item"><span>Rondônia <span class="uf">RO</span></span><span class="pct">19,5%</span></div>
+<div class="icms-item"><span>Roraima <span class="uf">RR</span></span><span class="pct">20%</span></div>
+<div class="icms-item"><span>Santa Catarina <span class="uf">SC</span></span><span class="pct">17%</span></div>
+<div class="icms-item"><span>São Paulo <span class="uf">SP</span></span><span class="pct">18%</span></div>
+<div class="icms-item"><span>Sergipe <span class="uf">SE</span></span><span class="pct">19%</span></div>
+<div class="icms-item"><span>Tocantins <span class="uf">TO</span></span><span class="pct">20%</span></div>
+</div>
+<p class="mut">No Rio de Janeiro, os 2% a mais são do fundo de combate à pobreza e valem na maior parte das operações, fechando a carga geral em 22%. Troque o estado no seletor acima e o painel mostra a alíquota dele junto com a gasolina.</p>
+<div class="exemplo">
+<p><b>Bahia × Minas Gerais: por que a gasolina não segue a alíquota geral?</b> Na tabela acima, a Bahia tem ICMS geral de <b>20,5%</b> e Minas Gerais, de <b>18%</b>. Mesmo assim, na semana de 13/12 a 19/12/2026, a gasolina média em Salvador foi <b>R$ 6,34</b> e em Belo Horizonte, <b>R$ 6,49</b> (ANP). Como pode o estado de alíquota geral maior ter gasolina mais barata?</p>
+<p>Porque <b>gasolina não paga a alíquota geral em percentual</b>. Desde 2023, o ICMS da gasolina é um <b>valor fixo por litro, igual no país inteiro</b> — o chamado <i>ad rem</i>. Em 2026, são <b>R$ 1,57 por litro</b> na Bahia, em Minas e em todos os estados, cobrados uma única vez no começo da cadeia. Para completar o quadro de 2026: diesel, <b>R$ 1,17 por litro</b>; gás de cozinha (GLP), <b>R$ 1,47 por quilo</b>. Esses valores valem desde 1º/01/2026, foram definidos pelo Confaz (Convênios ICMS 112/2025 e 113/2025) e são reajustados uma vez por ano, conforme a Lei Complementar 192/2022.</p>
+<p>Então, se o ICMS da gasolina é o mesmo R$ 1,57 nos dois estados, a diferença de preço na bomba vem de outras coisas: <b>frete</b> da refinaria ou da base até o posto, <b>preço da distribuidora</b>, <b>margem do posto</b>, <b>concorrência</b> na região e <b>outros tributos</b> que entram no combustível. Moral da história: comparar só a alíquota geral (20,5% × 18%) não explica o preço da gasolina. Para o bolso, o que importa é o preço final na bomba — e é ele que o painel de gasolina acima mostra, estado por estado.</p>
+<p><b>Aviso de fevereiro:</b> esse ICMS fixo por litro sobe a partir de <b>01/02/2027</b>, pelos Convênios ICMS 127 e 128/2026. A gasolina vai de <b>R$ 1,57 para R$ 1,64 por litro</b>; o diesel, de <b>R$ 1,17 para R$ 1,30 por litro</b>; e o gás de cozinha (GLP), de <b>R$ 1,47 para R$ 1,54 por quilo</b> — ou seja, <b>+R$ 0,91 num botijão de 13 kg</b>, se esse aumento for repassado ao preço. Continua sendo valor fixo, igual no país inteiro, e não a alíquota geral em porcentagem da tabela acima. Até 31/01/2027 valem os valores de hoje.</p>
+</div>
+
+<h3>4 · Como o ICMS prejudica os mais pobres</h3>
+<p>O problema tem nome: <b>regressividade</b>. Em português simples: <b>quem ganha pouco paga, proporcionalmente, mais imposto do que quem ganha muito.</b> Não é porque a alíquota muda conforme a renda — ela é a mesma para todos no mesmo produto. É porque o pobre gasta quase tudo o que ganha em consumo (comida, gás, luz, transporte, remédio), enquanto quem ganha muito consegue guardar e investir parte da renda, e essa parte não paga ICMS.</p>
+<div class="exemplo">
+<p><b>Exemplo com números redondos, só para enxergar o peso:</b> duas pessoas compram o mesmo produto de R$ 100 com 18% de ICMS embutido. As duas pagam os mesmos R$ 18 de imposto. Para quem ganha <b>R$ 1.621</b> (salário mínimo vigente nesta edição), esses R$ 18 são <b>1,11% do salário</b>. Para quem ganha dez vezes mais, <b>R$ 16.210</b>, os mesmos R$ 18 são só <b>0,11%</b>. Mesmo imposto, peso dez vezes menor. Repita isso em toda compra do mês e você entende a regressividade.</p>
+</div>
+<p>Três agravantes no dia a dia de quem ganha pouco:</p>
+<ul class="linha-tempo">
+<li><b>O imposto é invisível.</b> Ele vem embutido no preço, sem aparecer separado na prateleira. Quem não sabe disso acha que está pagando só pelo produto.</li>
+<li><b>Item essencial também é tributado.</b> Energia, combustível, telefone e internet pesam muito no orçamento pobre e têm carga relevante de ICMS, mesmo quando parte da cesta básica tem benefício.</li>
+<li><b>Não há para onde fugir.</b> Quem tem dinheiro pode esperar promoção, comprar em outro estado ou trocar de produto. Quem ganha pouco compra o necessário, perto de casa, pelo preço que estiver.</li>
+</ul>
+<p>Estudo da Secretaria da Fazenda do Rio Grande do Sul, citado pelo governo do estado, mediu isso: famílias de renda mais baixa destinavam cerca de <b>14,7% da renda</b> ao ICMS embutido no consumo, contra <b>3,4%</b> das famílias mais ricas. O número é daquele estado e da época do estudo, mas o mecanismo vale para o país: imposto sobre consumo pesa mais em quem consome quase tudo o que ganha.</p>
+<p><b>Prós e contras do ICMS, sem torcida:</b></p>
+<ul class="linha-tempo">
+<li><b class="good">A favor:</b> é a maior fonte de dinheiro dos estados e paga escola, hospital, polícia e estrada. Como entra em quase toda compra, arrecada muito e de forma contínua.</li>
+<li><b class="good">A favor:</b> cada estado pode ajustar a alíquota à sua realidade e dar benefício a item essencial, quando a lei estadual prevê.</li>
+<li><b class="bad">Contra:</b> pesa proporcionalmente mais em quem ganha pouco, como explicado acima — é o imposto regressivo.</li>
+<li><b class="bad">Contra:</b> é invisível no preço e complicado: 27 alíquotas gerais, regras por produto e guerra fiscal entre estados, com benefício para empresa grande que o pequeno comércio não alcança.</li>
+<li><b class="bad">Contra:</b> quando o estado sobe a alíquota, o preço sobe para todo mundo, inclusive para quem já está no aperto — e o serviço público nem sempre melhora junto.</li>
+</ul>
+<p><b>Fiscalização honesta:</b> o problema não é existir imposto; é a conta cair proporcionalmente mais pesada em quem tem menos, e o dinheiro nem sempre voltar em serviço de qualidade. É isso que o Olho no Poder cobra: alíquota clara, destino do dinheiro e serviço funcionando.</p>
+
+<h3>5 · O que é o IBS (e a CBS)</h3>
+<p><b>IBS é o Imposto sobre Bens e Serviços</b>, criado pela reforma tributária do consumo (Emenda Constitucional 132/2023, regulamentada pela Lei Complementar 214/2025). Ele é de <b>estados, Distrito Federal e municípios juntos</b> e vai substituir o <b>ICMS</b> (estadual) e o <b>ISS</b> (municipal). A parceira federal dele é a <b>CBS, Contribuição sobre Bens e Serviços</b>, que substitui o PIS e a Cofins. Juntos, IBS e CBS formam o chamado IVA dual: dois tributos com as mesmas regras, um federal e um estadual/municipal.</p>
+<p><b>Quanto o IBS está?</b> Hoje, quase nada: ele está em fase de entrada. Não confunda os números:</p>
+<ul class="linha-tempo">
+<li><b>2026 (teste):</b> IBS de <b>0,1%</b> e CBS de <b>0,9%</b> aparecem na nota fiscal como teste. Quem cumpre as obrigações fica dispensado de recolher esses valores de teste. ICMS e ISS seguem normais.</li>
+<li><b>Janeiro e fevereiro de 2027 (destaque na nota, só teste, sem cobrança):</b> dado novo confirmado pela Receita Federal em 24/12/2026, em comunicado conjunto com o Comitê Gestor do IBS: nesses dois meses, o destaque de <b>CBS de 10,4%</b> e de <b>IBS de 0,1%</b> na nota fiscal é <b>só teste, sem cobrança</b>. A cobrança de <b>CBS, IBS e Imposto Seletivo começa em 01/03/2027</b>. Até <b>28/02/2027</b>, continuam valendo como estavam <b>PIS/Cofins, IPI, IOF-Seguros, ICMS e ISS</b>. Fonte: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs" target="_blank" rel="noopener">Receita Federal, comunicado conjunto com o Comitê Gestor do IBS, 24/12/2026</a>.</li>
+<li><b>A partir de 1º/03/2027:</b> começa a cobrança de verdade da CBS. A alíquota de referência da CBS para 2027 foi fixada pelo Senado em <b>10,5%</b> (Resolução nº 61/2026); com o desconto de 0,1 ponto previsto em lei para 2027 e 2028, a CBS cobrada fica em <b>10,4%</b>. O IBS continua simbólico: <b>0,1%</b> no total (0,05% estadual + 0,05% municipal). Somando CBS e IBS, a alíquota-padrão de 2027 fecha em <b>10,5%</b>. PIS e Cofins acabam; ICMS e ISS continuam normais em 2027 e 2028. O adiamento de janeiro para março de 2027 é a notícia do fechamento logo abaixo.</li>
+<li><b>2029 a 2032 (transição):</b> o IBS sobe em degraus e o ICMS e o ISS caem na mesma proporção — os tributos antigos ficam em 90%, 80%, 70% e 60% das alíquotas atuais, ano a ano.</li>
+<li><b>2033:</b> ICMS e ISS são extintos e vale o sistema novo por inteiro.</li>
+</ul>
+<p><b>A alíquota cheia do IBS ainda não está fechada.</b> A alíquota de referência do IBS só será fixada pelo Senado para 2029 em diante, e cada estado e município poderá fixar a sua por lei; se não fixar, vale a de referência. O número de <b>26,5%</b> que circula é a trava/estimativa para a soma de IBS + CBS no sistema completo, não uma cobrança de hoje — e estimativas oficiais mais recentes já falaram em valor acima disso. Aqui a gente só trata como número fechado o que já foi fixado: CBS de referência de 10,5% em 2027 e IBS de 0,1% em 2027 e 2028.</p>
+<p><b>O que pode aliviar o bolso do pobre na reforma:</b></p>
+<ul class="linha-tempo">
+<li><b>Cesta Básica Nacional com alíquota zero</b> de IBS e CBS para itens como arroz, feijão, leite, carnes, café, açúcar, farinhas e pão francês, além de hortaliças, frutas e ovos. Alíquota zero não garante preço menor na prateleira: depende de a loja repassar.</li>
+<li><b>Cashback (devolução personalizada):</b> família inscrita no CadÚnico, com renda de até meio salário mínimo por pessoa, recebe de volta parte do imposto. No botijão de gás de até 13 kg, luz, água, esgoto, gás canalizado e telecomunicações: <b>100% da CBS e 20% do IBS</b> devolvidos. Nas demais compras: <b>20% de cada um</b>. Atenção: a devolução é sobre o imposto, não sobre a conta inteira. Com o adiamento confirmado pela Receita Federal em 24/12/2026, a devolução (cashback) vale para compras a partir de março de 2027; a do IBS, a partir de janeiro de 2029.</li>
+<li><b>Imposto visível na nota:</b> no sistema novo, IBS e CBS são destacados na nota fiscal, “por fora”, para você enxergar quanto do preço é imposto.</li>
+</ul>
+<p><b>Prós e contras do IBS e da CBS, sem torcida:</b></p>
+<ul class="linha-tempo">
+<li><b class="good">A favor:</b> regra única no país inteiro acaba com a guerra fiscal entre estados e com boa parte da papelada que hoje encarece o produto.</li>
+<li><b class="good">A favor:</b> imposto destacado na nota, cesta básica nacional com alíquota zero e cashback para família do CadÚnico atacam justamente o peso sobre o mais pobre.</li>
+<li><b class="good">A favor:</b> a empresa abate o imposto já pago nas etapas anteriores, sem imposto sobre imposto escondido no caminho.</li>
+<li><b class="bad">Contra:</b> a alíquota cheia ainda não está fechada e pode sair alta; serviço que hoje paga ISS baixo pode passar a pagar mais.</li>
+<li><b class="bad">Contra:</b> a transição é longa (até 2033) e, no caminho, empresa e consumidor convivem com dois sistemas ao mesmo tempo.</li>
+<li><b class="bad">Contra:</b> benefício no papel só vira alívio se o preço cair na prateleira ou a devolução chegar na conta. Sem fiscalização, a economia pode ficar no meio do caminho.</li>
+</ul>
+<h3>6 · O que são PIS e Cofins? Quanto valem em cada estado?</h3>
+<p><b>PIS</b> é o Programa de Integração Social. <b>Cofins</b> é a Contribuição para o Financiamento da Seguridade Social. Não é “Confins”: o nome certo é <b>Cofins</b>. As duas são <b>contribuições federais</b>, cobradas das empresas sobre o faturamento — o dinheiro que a empresa recebe vendendo produto ou serviço. A empresa recolhe, mas o custo costuma entrar no preço: no fim, quem compra ajuda a pagar.</p>
+<p><b>Para onde vai o dinheiro?</b> O PIS financia o seguro-desemprego e o abono salarial de quem ganha até dois salários mínimos. A Cofins financia a seguridade social: Previdência, saúde e assistência social. Ou seja: tem destino social importante, mas isso não apaga o peso no preço.</p>
+<p><b>Quanto valem em cada estado?</b> Aqui está a diferença para o ICMS: <b>PIS e Cofins não mudam de estado para estado</b>. São federais e valem igual na Bahia, em Minas Gerais, em São Paulo e no país inteiro. Não existe tabela de PIS e Cofins por estado. O que muda é o <b>regime da empresa</b>:</p>
+<ul class="linha-tempo">
+<li><b>Regime cumulativo</b> (em regra, empresa do lucro presumido): PIS de <b>0,65%</b> + Cofins de <b>3%</b> = <b>3,65%</b> sobre o faturamento, sem desconto de créditos.</li>
+<li><b>Regime não cumulativo</b> (em regra, empresa do lucro real): PIS de <b>1,65%</b> + Cofins de <b>7,6%</b> = <b>9,25%</b> sobre o faturamento, mas a empresa desconta créditos de compras e despesas permitidas em lei. Por isso, 9,25% é a alíquota cheia no papel; o valor final pago costuma ser menor.</li>
+<li><b>Simples Nacional:</b> PIS e Cofins vêm dentro da guia única do Simples, junto com outros tributos. A fatia muda conforme a atividade e o faturamento da empresa.</li>
+<li><b>Exceções:</b> alguns produtos têm alíquota zero, regra própria ou cobrança concentrada no começo da cadeia, como certos itens de cesta básica e combustíveis. Então os percentuais acima são a regra geral, não o imposto exato de cada item.</li>
+</ul>
+<div class="exemplo">
+<p><b>Exemplo do João, de novo:</b> ele comprou o pacote de batata congelada por <b>R$ 10,00</b>. Se a loja estivesse no regime cumulativo e esse produto pagasse a regra geral, PIS e Cofins seriam 3,65% de R$ 10,00 = <b>R$ 0,37</b> (R$ 0,065 de PIS + R$ 0,30 de Cofins), já embutidos no preço. Somando com o exemplo de ICMS de 18% da parte 1 (R$ 1,80), seriam <b>R$ 2,17 de imposto</b> dentro dos R$ 10,00 — sem contar outros tributos e custos da cadeia.</p>
+<p>Se a empresa fosse do lucro real, a conta cheia seria 9,25% de R$ 10,00 = <b>R$ 0,93</b>, mas ela descontaria créditos do que já pagou nas compras. Por isso ninguém honesto pode dizer que todo produto de R$ 10,00 tem exatamente R$ 0,93 de PIS e Cofins: depende do regime, dos créditos e do produto.</p>
+<p><b>Exemplo da compra do mês:</b> numa compra de <b>R$ 200</b> tributada pela regra geral do regime cumulativo, PIS e Cofins somam 3,65% = <b>R$ 7,30</b> embutidos. Na Bahia ou em Minas, essa parte é a mesma. O que muda entre os dois estados é o ICMS: na regra geral, R$ 41,00 na Bahia (20,5%) contra R$ 36,00 em Minas (18%).</p>
+</div>
+<p><b>Como PIS e Cofins prejudicam os mais pobres?</b> Do mesmo jeito que o ICMS: são tributos sobre o consumo, embutidos no preço, sem perguntar quanto você ganha. Quem ganha pouco gasta quase tudo em comida, gás, luz, transporte e remédio, então paga esses percentuais em quase toda compra. Quem ganha muito guarda e investe parte da renda, e essa parte não paga PIS e Cofins na prateleira. É a mesma regressividade da parte 4.</p>
+<ul class="linha-tempo">
+<li><b class="good">A favor:</b> financiam seguro-desemprego, abono salarial, Previdência, saúde e assistência — proteção que o trabalhador pobre usa.</li>
+<li><b class="good">A favor:</b> por serem federais, a alíquota geral é a mesma no país inteiro, sem guerra entre estados.</li>
+<li><b class="bad">Contra:</b> pesam proporcionalmente mais em quem ganha pouco e vêm escondidos no preço.</li>
+<li><b class="bad">Contra:</b> são complicados: dois regimes, créditos, exceções e briga na Justiça sobre o que entra na conta. Papelada também encarece o produto.</li>
+<li><b class="bad">Contra:</b> no regime cumulativo, sem crédito, o tributo pode incidir em mais de uma etapa da cadeia e engordar o preço final.</li>
+</ul>
+
+<div class="exemplo">
+<p><b>Quem paga no fim quando PIS, Cofins ou a alíquota sobem?</b> Resumindo: não é só o empresariado, o investidor ou o empreendedor. Quem costuma sentir mais é <b>o consumidor final — principalmente o mais pobre</b>.</p>
+<p>A cadeia é assim: a empresa recolhe PIS e Cofins para o governo, mas esse custo entra na conta dela. Para não sair no prejuízo, ela tenta <b>repassar no preço</b> do produto ou do serviço. Nem sempre consegue repassar tudo de uma vez — depende da concorrência, dos créditos e de quanto o cliente aguenta pagar. Quando não repassa no preço, pode apertar a margem, segurar contratação, reduzir qualidade ou fechar as portas. Em todos esses caminhos, o custo não some: ele se espalha.</p>
+<p>Para quem compra, o efeito aparece na prateleira, na conta de luz, no gás, no transporte e no conserto. E pesa mais no mais pobre porque ele é o <b>consumidor final</b>: não tem crédito de imposto para abater, não revende o produto e gasta quase tudo o que ganha com o básico. Quem ganha muito também paga no consumo, mas guarda e investe parte da renda — essa parte não paga PIS e Cofins na compra do mês.</p>
+<p><b>Exemplo simples, só para enxergar:</b> se uma alíquota sobre o consumo subisse <b>1 ponto percentual</b> e fosse repassada por inteiro, numa compra de <b>R$ 200</b> seriam <b>R$ 2,00 a mais</b>; numa compra de <b>R$ 1.000</b> no mês, <b>R$ 10,00 a mais</b>. Para quem vive com um salário mínimo, R$ 10 todo mês é dinheiro que sai da comida, do remédio ou da passagem. É por isso que alíquota maior sobre consumo não fica só na empresa: ela chega, no fim da cadeia, ao bolso de quem compra — e machuca mais quem tem menos.</p>
+</div>
+
+<h3>7 · O que é a CBS? (o nome que você ouviu como “CBI”)</h3>
+<p>O nome certo é <b>CBS: Contribuição Social sobre Bens e Serviços</b>. Ela é o tributo <b>federal</b> novo da reforma tributária e entra <b>no lugar do PIS e da Cofins</b>. Não é um imposto a mais empilhado para sempre: PIS e Cofins acabam quando a CBS começa a ser cobrada de verdade.</p>
+<ul class="linha-tempo">
+<li><b>2026 (teste):</b> CBS de <b>0,9%</b> aparece na nota como teste, junto com o IBS de 0,1%. Quem cumpre as obrigações fica dispensado de recolher o valor de teste.</li>
+<li><b>Janeiro e fevereiro de 2027 (só teste na nota):</b> confirmado pela Receita Federal em 24/12/2026: o destaque de CBS de <b>10,4%</b> e de IBS de <b>0,1%</b> na nota fiscal nesses dois meses é só teste, <b>sem cobrança</b>; até 28/02/2027 seguem PIS/Cofins, IPI, IOF-Seguros, ICMS e ISS como estavam. Fonte: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs" target="_blank" rel="noopener">Receita Federal, 24/12/2026</a>.</li>
+<li><b>A partir de 1º/03/2027:</b> cobrança de verdade da CBS, do IBS e do Imposto Seletivo, pelo adiamento homologado no STF. Alíquota-padrão de <b>10,4%</b> de CBS, mais <b>0,1%</b> de IBS, somando <b>10,5%</b>. PIS e Cofins são extintos.</li>
+<li><b>Alíquota menor ou zero:</b> cesta básica nacional com alíquota zero; saúde, educação e parte dos medicamentos com redução. Nem tudo paga os 10,4%.</li>
+<li><b>Cashback:</b> família do CadÚnico recebe de volta <b>100% da CBS</b> no botijão de gás e nas contas da casa (luz, água, esgoto, gás canalizado e telecomunicações) e <b>20% da CBS</b> nas demais compras. É devolução do imposto, não da conta inteira.</li>
+</ul>
+<div class="exemplo">
+<p><b>Exemplo em reais:</b> num produto de <b>R$ 100</b> tributado pela alíquota-padrão a partir de março de 2027, são <b>R$ 10,40 de CBS</b> + <b>R$ 0,10 de IBS</b> = <b>R$ 10,50</b>, destacados na nota fiscal, antes dos créditos da empresa. Isso <b>não</b> quer dizer que tudo fica 10,5% mais caro: a CBS ocupa o lugar de PIS e Cofins, que já estavam no preço, e o ICMS continua existindo em 2027 e 2028. O que importa é o preço final na prateleira.</p>
+</div>
+<ul class="linha-tempo">
+<li><b class="good">A favor:</b> uma regra federal só, no lugar de dois tributos com dois regimes, e imposto visível na nota.</li>
+<li><b class="good">A favor:</b> cesta básica com alíquota zero e cashback miram o bolso do mais pobre.</li>
+<li><b class="bad">Contra:</b> a alíquota-padrão de 10,4% é alta no papel; serviço que hoje paga pouco pode passar a pagar mais.</li>
+<li><b class="bad">Contra:</b> benefício só vira alívio se o preço cair ou a devolução chegar. Sem fiscalização, a economia fica no meio do caminho.</li>
+</ul>
+
+<h3>8 · E o outro, qual é o nome? ISS — e o IBS de novo</h3>
+<p>O “outro” que faltava é o <b>ISS: Imposto Sobre Serviços</b>. Ele é o imposto das <b>prefeituras</b> (e do Distrito Federal) sobre serviço: corte de cabelo, conserto, obra, consultoria, estacionamento e muito mais, conforme a lista da Lei Complementar 116/2003.</p>
+<p><b>Quanto vale?</b> Também não é por estado: <b>cada município fixa a sua alíquota</b>, dentro da faixa da lei nacional — <b>mínimo de 2% e máximo de 5%</b> sobre o preço do serviço. A mesma cidade pode cobrar percentuais diferentes para serviços diferentes.</p>
+<div class="exemplo">
+<p><b>Exemplo:</b> o João pagou <b>R$ 50,00</b> num conserto. Se a prefeitura cobra ISS de 5% nesse serviço, são <b>R$ 2,50</b> de ISS dentro do preço. Se cobra 2%, são <b>R$ 1,00</b>. Quem recolhe é quem prestou o serviço, mas o custo entra no valor que o João paga.</p>
+</div>
+<p><b>Como prejudica os mais pobres?</b> Serviço essencial também paga ISS: conserto da moto, obra pequena, transporte e outros serviços do dia a dia. Como é percentual igual para rico e pobre no mesmo serviço, pesa mais em quem ganha pouco — a mesma regressividade. A favor: é dinheiro da prefeitura, que paga posto de saúde, escola municipal, rua e coleta de lixo. Contra: cada cidade com sua regra gera confusão e guerra fiscal entre municípios.</p>
+<p><b>E o IBS?</b> É o imposto novo de <b>estados e municípios juntos</b> (parte 5) que vai substituir o <b>ICMS e o ISS</b> aos poucos, de 2029 a 2032, até os dois acabarem em 2033. Resumindo a troca inteira: <b>PIS + Cofins viram CBS</b> (federal, a partir de 1º/03/2027) e <b>ICMS + ISS viram IBS</b> (estadual e municipal, transição até 2033).</p>
+
+<p><b>O valor de cada coisa, resumido:</b> alíquota geral do ICMS em 2026, de <b>17% a 23%</b> conforme o estado (Minas Gerais: <b>18%</b>); interestadual de <b>4%, 7% ou 12%</b>; IBS e CBS de teste em 2026, <b>0,1%</b> e <b>0,9%</b>; a partir de 1º/03/2027, CBS de <b>10,4%</b> e IBS de <b>0,1%</b>, somando <b>10,5%</b> de alíquota-padrão; PIS e Cofins iguais em todos os estados: <b>3,65%</b> no regime cumulativo (0,65% + 3%) e <b>9,25%</b> no não cumulativo (1,65% + 7,6%, com créditos); CBS de <b>10,4%</b> a partir de 1º/03/2027, no lugar de PIS e Cofins; ISS municipal de <b>2% a 5%</b>, conforme a prefeitura e o serviço; cesta básica nacional com <b>alíquota zero</b>; cashback de <b>100% da CBS e 20% do IBS</b> no botijão e nas contas da casa, e <b>20% de cada um</b> nas demais compras de família do CadÚnico. Alíquota cheia do IBS: <b>ainda não fixada</b>.</p>
+<p><b>O que exige olho aberto:</b> por isso, em cada notícia de tributo, este guia volta: o que significa, alíquota de quanto, quem paga, quem ganha, prós, contras e o efeito no bolso de quem ganha pouco.</p>
+<p class="fonte">Fontes deste guia, conferidas em 22/12/2026, com acréscimo de 24/12/2026: tabela de alíquotas gerais do ICMS de 2026 — <a href="https://www.jettax.com.br/blog/aliquota-de-icms-por-estado-em-2026-tabela-interna-e-interestadual/" target="_blank" rel="noopener">Jettax, tabela interna e interestadual de 2026</a> e <a href="https://www.barbieriadvogados.com/tabela-icms-2026/" target="_blank" rel="noopener">Barbieri Advogados, tabela ICMS 2026 com base legal</a>; regressividade — <a href="https://www.estado.rs.gov.br/formato-atual-do-icms-aprofunda-desigualdade-de-renda-no-estado" target="_blank" rel="noopener">governo do Rio Grande do Sul, estudo da Secretaria da Fazenda</a>; IBS, CBS, cesta básica e cashback — <a href="https://www.al.ro.leg.br/parlamento-cidadania/artigos/ibs-e-cbs-o-que-muda-com-a-reforma-tributaria-do-consumo-para-o-cidadao-as-empresas-e-o-estado-de-rondonia/" target="_blank" rel="noopener">Assembleia Legislativa de Rondônia, guia da reforma em linguagem cidadã</a> e <a href="https://fecomerciomg.org.br/noticias/juridico-informa-reforma-tributaria-senado-fixa-aliquota-de-referencia-da-cbs-em-105-para-2027/" target="_blank" rel="noopener">Fecomércio MG, alíquota de referência da CBS de 2027</a>. ICMS fixo por litro dos combustíveis em 2026 — <a href="https://www.economia.df.gov.br/w/aliquotas-do-icms-sobre-combustiveis-sao-atualizadas" target="_blank" rel="noopener">Secretaria de Economia do DF, valores do Confaz desde 1º/01/2026</a>. PIS e Cofins — <a href="https://www.es.gov.br/pis-pasep-cofins" target="_blank" rel="noopener">Governo do Espírito Santo, alíquotas e base legal do PIS/Pasep e da Cofins</a> e <a href="https://www.serpro.gov.br/menu/noticias/noticias-antigas/receita-federal-prepara-malha-fina-eletronica-para-empresas" target="_blank" rel="noopener">Serpro/Agência Brasil, destino do PIS e da Cofins</a>; CBS — <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/cartilha-da-receita-federal-tira-duvidas-sobre-a-cbs-e-desmonta-boatos-sobre-a-reforma-tributaria" target="_blank" rel="noopener">Ministério da Fazenda/Receita Federal, cartilha da CBS</a>; ISS — <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" target="_blank" rel="noopener">Lei Complementar 116/2003 no Planalto, alíquota mínima de 2% e máxima de 5%</a>. Acréscimo de 24/12/2026 (janeiro e fevereiro de 2027 só teste na nota, sem cobrança de CBS, IBS e Imposto Seletivo; cobrança a partir de 01/03/2027) — <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs" target="_blank" rel="noopener">Receita Federal, comunicado conjunto com o Comitê Gestor do IBS, 24/12/2026</a>. Regras de fundo: Emenda Constitucional 132/2023, Lei Complementar 214/2025, Lei Complementar 192/2022, Lei Complementar 116/2003 e Resolução do Senado nº 61/2026.</p>
+</div>
+
+<h2 id="noticias">Notícias verificadas, com ficha completa</h2>
+<p class="mut" id="contagem" aria-live="polite"></p>
+<div id="lista"></div>
+<div class="noticia" id="vazio" hidden>
+<p><strong>Nenhuma notícia verificada deste estado nesta edição.</strong></p>
+<p class="mut">Isso não quer dizer que está tudo bem aí. Quer dizer que ainda não entrou fato com fonte conferida. A cobertura cresce sem inventar.</p>
+<button type="button" id="verTodas">Ver todas as notícias</button>
+</div>
+
+<h2>Como ler sem ser enganado</h2>
+<div class="noticia">
+<p><b>1 · Suspeita</b> — alguém levantou uma hipótese. Nada provado.</p>
+<p><b>2 · Investigação</b> — polícia ou órgão está apurando e juntando prova.</p>
+<p><b>3 · Denúncia</b> — o Ministério Público acusou formalmente. Ainda vai a julgamento.</p>
+<p><b>4 · Condenação</b> — o juiz decidiu. Ainda pode caber recurso.</p>
+<p style="margin:0"><b>5 · Defesa</b> — o que o citado responde. Entra sempre, quando a fonte traz, e vem no começo da ficha.</p>
+</div>
+
+<footer>
+<p>Olho no Poder — fiscalização cidadã em português simples, sem login e sem guardar dado de visitante. Sem anúncio pago no ar e sem parceiro fechado: aqui não há monetização fingida, e anúncio nenhum compra notícia. Cada ficha resume com palavras próprias e aponta a fonte; repórter só é citado quando a fonte informa o nome.</p>
+<p style="margin:0">Edição de sexta-feira, 25/12/2026, Natal, sem pregão na B3, com as fichas verificadas da edição de 24/12/2026 mantidas com fonte e data; guia de alíquota, ICMS por estado, PIS, Cofins, CBS, IBS e ISS preservado inteiro, conferido em 22/12/2026 e com acréscimo da Receita Federal de 24/12/2026 (horário de Brasília). Cada ficha mostra a data da própria notícia: ficha antiga continua com a data antiga. Gasolina, etanol, diesel e botijão: ANP, edição nº 51/2026, semana de 13/12 a 19/12/2026. Alíquotas gerais do ICMS: tabela vigente em 2026, com fontes no guia.</p>
+</footer>
+</main>
+<noscript><div style="max-width:880px;margin:16px auto;padding:16px"><strong>Olho no Poder — edição de sexta-feira, 25/12/2026, Natal, com fichas verificadas de 24/12/2026.</strong> Para escolher o estado e ver as notícias e a gasolina, ative o JavaScript neste navegador ou baixe o aplicativo Olho no Poder v1.7, que traz a notícia dentro dele. Suspeita não é condenação: toda ficha traz fonte, data e defesa.</div></noscript>
+<script>
+/* Preços: média da CAPITAL do estado (referência, não é o estado inteiro),
+   ANP edição nº 51/2026, semana de 13/12 a 19/12/2026.
+   Capital sem média nesta edição fica null: a página diz que não há, sem inventar. */
+var ESTADOS=[
+["AC","Acre","Rio Branco",null,null,null,null],["AL","Alagoas","Maceió",null,null,null,null],
+["AP","Amapá","Macapá",null,null,null,null],["AM","Amazonas","Manaus",null,null,null,null],
+["BA","Bahia","Salvador",6.34,4.76,6.89,132.78],["CE","Ceará","Fortaleza",6.78,4.82,6.96,113.04],
+["DF","Distrito Federal","Brasília",6.50,4.46,7.20,107.39],["ES","Espírito Santo","Vitória",null,null,null,null],
+["GO","Goiás","Goiânia",null,null,null,null],["MA","Maranhão","São Luís",null,null,null,null],
+["MT","Mato Grosso","Cuiabá",null,null,null,null],["MS","Mato Grosso do Sul","Campo Grande",null,null,null,null],
+["MG","Minas Gerais","Belo Horizonte",6.49,4.48,6.87,113.55],["PA","Pará","Belém",null,null,null,null],
+["PB","Paraíba","João Pessoa",null,null,null,null],["PR","Paraná","Curitiba",6.93,4.92,7.15,111.87],
+["PE","Pernambuco","Recife",6.73,4.91,6.75,104.33],["PI","Piauí","Teresina",null,null,null,null],
+["RJ","Rio de Janeiro","Rio de Janeiro",6.52,4.94,7.10,100.28],["RN","Rio Grande do Norte","Natal",null,null,null,null],
+["RS","Rio Grande do Sul","Porto Alegre",6.24,4.82,6.83,120.46],["RO","Rondônia","Porto Velho",null,null,null,null],
+["RR","Roraima","Boa Vista",null,null,null,null],["SC","Santa Catarina","Florianópolis",6.51,4.81,7.35,123.93],
+["SP","São Paulo","São Paulo",6.38,4.29,7.13,121.13],["SE","Sergipe","Aracaju",null,null,null,null],
+["TO","Tocantins","Palmas",null,null,null,null]];
+var NOTICIAS=[
+ {
+  "uf": "BR",
+  "cargo": "Governo federal / Salário mínimo",
+  "tema": "Notícia boa: salário",
+  "impacto": "good",
+  "rotulo": "Notícia boa: valor oficializado",
+  "titulo": "Notícia boa: salário mínimo de 2027 oficializado em R$ 1.743",
+  "situacao": "Sem investigação: é decreto publicado. O Decreto nº 13.219, de 23/12/2026, saiu em edição extra do Diário Oficial da União e fixa o valor a partir de 01/01/2027.",
+  "defesa": "Posição do governo: assinam o decreto o presidente Lula e os ministros Rogério Ceron (Fazenda), Bruno Moretti (Planejamento) e Luiz Marinho (Trabalho). A conta anunciada é a inflação medida pelo INPC, de 4,89% em 12 meses até novembro, mais ganho real limitado a 2,5%.",
+  "aconteceu": "O salário mínimo de 2027 ficou em R$ 1.743 por mês, alta de R$ 122, ou 7,53%, sobre os R$ 1.621 de 2026. O valor por dia é R$ 58,10 e o por hora, R$ 8,30. O piso também reajusta os benefícios do INSS pagos no valor mínimo, o BPC, o abono salarial e o seguro-desemprego. Do outro lado, sobe o custo de quem emprega e a contribuição do MEI.",
+  "quem": "O presidente Lula assinou o decreto, com os ministros da Fazenda, do Planejamento e do Trabalho",
+  "fonte": "Viva",
+  "reporter": "repórter não informado",
+  "data": "24/12/2026",
+  "link": "https://viva.com.br/dinheiro/lula-fixa-salario-minimo-em-r-1743-para-2027-com-reajuste-de-753.html",
+  "link2": "https://timesbrasil.com.br/brasil/salario-minimo-2027-r-1743-inss-bpc-mei/",
+  "link2rotulo": "Conferir também no Times Brasil, 24/12/2026, repórter não informado",
+  "paga": "Quem emprega paga o salário maior; o INSS e a União pagam os benefícios ligados ao piso; o MEI paga contribuição maior.",
+  "ganha": "Quem recebe salário mínimo, aposentado e pensionista no piso, quem recebe BPC, abono e seguro-desemprego.",
+  "pobre": "São R$ 122 a mais por mês a partir de janeiro, o que ajuda na comida, no gás e na passagem. Mas parte pode ser comida por preço de comida, aluguel e transporte, e o MEI pobre também paga contribuição maior."
+ },
+ {
+  "uf": "BR",
+  "cargo": "Receita Federal / Reforma tributária",
+  "tema": "Tributo",
+  "impacto": "mix",
+  "rotulo": "Cobrança só a partir de março",
+  "titulo": "Reforma tributária: CBS e IBS só são cobrados a partir de 01/03/2027",
+  "situacao": "Sem investigação contra ninguém: é regra de cobrança. A Procuradoria-Geral da Fazenda Nacional (PGFN) afirmou em nota de 23/12/2026 que o pedido de destaque do ministro Flávio Dino no STF não suspende o adiamento decidido pelo ministro Dias Toffoli em 21/12/2026, nas ADIs 8.053 e 8.071.",
+  "defesa": "Posição oficial: o comunicado conjunto da Receita Federal e do Comitê Gestor do IBS, publicado em 24/12/2026, chama 01/03/2027 de data definitiva e improrrogável para começar a cobrança.",
+  "aconteceu": "CBS, IBS e Imposto Seletivo só começam a ser cobrados em 01/03/2027. Em janeiro e fevereiro de 2027, o destaque de CBS de 10,4% e de IBS de 0,1% na nota fiscal é só teste, sem cobrança. Até 28/02/2027 seguem PIS/Cofins, IPI e IOF-Seguros como estão, e ICMS e ISS normalmente. A devolução de tributo (cashback) para famílias do CadÚnico vale para compras a partir de março de 2027.",
+  "quem": "Receita Federal e Comitê Gestor do IBS confirmaram o calendário; a PGFN explicou o efeito da decisão do STF",
+  "fonte": "Receita Federal (gov.br)",
+  "reporter": "repórter não informado",
+  "data": "24/12/2026",
+  "link": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
+  "link2": "https://diariotributario.com.br/reforma-tributaria-pgfn-adiamento-marco-segue-valendo/",
+  "link2rotulo": "Conferir também no Diário Tributário, atualizado em 24/12/2026, repórter não informado",
+  "paga": "Em janeiro e fevereiro ninguém paga CBS, IBS nem Imposto Seletivo: continuam os tributos de hoje. A cobrança nova começa em março.",
+  "ganha": "As empresas ganham dois meses para se preparar; o consumidor não vê mudança de preço por causa da reforma no começo do ano.",
+  "pobre": "Nada muda no preço por causa da reforma em janeiro e fevereiro. Mas a devolução para a família pobre do CadÚnico também só vem para compras a partir de março de 2027."
+ },
+ {
+  "uf": "BR",
+  "cargo": "Governo federal / Petróleo e combustível",
+  "tema": "Tributo e combustível",
+  "impacto": "mix",
+  "rotulo": "Imposto prorrogado para segurar combustível",
+  "titulo": "Imposto de 12% sobre exportação de petróleo prorrogado por 60 dias",
+  "situacao": "Sem acusação criminal: é decisão de governo, com contestação das empresas do setor. A associação das empresas de exploração questiona a legalidade de manter o tributo por resolução depois que a medida provisória perdeu validade em julho; o IBP, instituto das petroleiras, criticou a cobrança e tentou barrá-la na Justiça, sem sucesso.",
+  "defesa": "Posição oficial do governo: a justificativa é garantir o abastecimento interno, sobretudo de diesel. Posição do setor: o IBP critica o imposto e a associação das empresas questiona a legalidade da prorrogação por resolução.",
+  "aconteceu": "O governo oficializou em 24/12/2026, no Diário Oficial, a prorrogação por mais 60 dias, a partir de 01/01/2027, do imposto de 12% sobre exportações de petróleo bruto, aprovado pelo Gecex em 16/12/2026. Até novembro de 2026, a cobrança rendeu R$ 19,4 bilhões, sendo R$ 3,6 bilhões só em novembro, segundo a Receita Federal. O imposto nasceu em março de 2026, num pacote para conter a alta dos combustíveis com a guerra no Irã. Atenção: a isenção federal da gasolina e do etanol (R$ 0,89 por litro na gasolina A) e a subvenção do diesel de R$ 2,12 por litro vencem em 31/12 e 27/12/2026, sem renovação anunciada até 24/12/2026.",
+  "quem": "O governo federal prorrogou a cobrança aprovada pelo Gecex; as exportadoras de petróleo pagam",
+  "fonte": "Política Livre",
+  "reporter": "repórter não informado",
+  "data": "24/12/2026",
+  "link": "https://www.politicalivre.com.br/2026/12/governo-lula-oficializa-cobranca-de-imposto-sobre-exportacao-de-petroleo-por-mais-60-dias",
+  "paga": "As exportadoras de petróleo bruto pagam os 12%.",
+  "ganha": "O caixa federal ganha a arrecadação; quem depende de frete e ônibus pode ganhar se o imposto segurar o diesel aqui dentro — sem garantia de queda na bomba.",
+  "pobre": "Se segurar o diesel, ajuda na passagem e no preço da comida transportada. Mas, se a isenção da gasolina e a subvenção do diesel vencerem sem renovação, o combustível pode pressionar o bolso no começo de janeiro."
+ },
+ {
+  "uf": "BR",
+  "cargo": "Polícia Federal / Operação Iznop",
+  "tema": "Investigação",
+  "impacto": "inv",
+  "rotulo": "Investigação: indiciamento não é condenação",
+  "titulo": "PF indicia Paulo Guedes e mais 14; defesa nega irregularidade",
+  "situacao": "Situação jurídica, leia primeiro: indiciamento não é denúncia, não torna ninguém réu e não é condenação. Quem decide se apresenta denúncia é o Ministério Público Federal. Suspeita não é culpa.",
+  "defesa": "Defesa de Paulo Guedes: os advogados Pedro Ivo Velloso e Francisco Agosti afirmam em nota que ele sempre seguiu critérios rigorosos de compliance, que o contrato da consultoria PG&A é totalmente regular, com cláusulas de governança, e que o relatório da PF confunde relação comercial legítima com prática criminosa.",
+  "aconteceu": "Segundo a Polícia Federal, na Operação Iznop, que apura fraudes com criptoativos da OnilX/Grupo Onil, a consultoria PG&A fechou em 25/07/2025 um contrato de R$ 10,8 milhões com a OnilX. Para os investigadores, Guedes sabia do esquema e usou a própria imagem para captar investidores; um anexo do contrato projetava ganhos de até R$ 87 milhões em dois anos. A operação, no Paraná no início de dezembro, cumpriu 65 mandados de busca em 19 cidades; a 9ª Vara Federal de Curitiba negou busca contra Guedes; o presidente da empresa, Fábio Lino, foi preso e depois solto por ordem do STJ. Guedes foi ministro da Economia de 2019 a 2022.",
+  "quem": "A Polícia Federal indiciou Paulo Guedes e mais 14 pessoas; a defesa nega e o Ministério Público Federal decide os próximos passos",
+  "fonte": "O Ponto Político, citando a PF e a Agência Brasil",
+  "reporter": "repórter não informado",
+  "data": "24/12/2026",
+  "link": "https://opontopolitico.com.br/pf-indicia-paulo-guedes-e-mais-14-por-suspeita-de-fraude-com-criptoativos-contrato-era-de-r-108-milhoes/",
+  "paga": "Se um dia ficar provada fraude, quem pagou foi quem pôs dinheiro acreditando na promessa. Por enquanto, não há culpa provada de ninguém nesta ficha.",
+  "ganha": "Ninguém ganha com suspeita: a apuração ainda vai ser analisada pelo Ministério Público Federal.",
+  "pobre": "Esquema de pirâmide e promessa de ganho fácil atingem também quem ganha pouco e junta com sacrifício. Por enquanto é suspeita apurada, sem condenação: desconfie de promessa de lucro rápido e acompanhe a decisão do Ministério Público."
+ },
+ {
+  "uf": "BR",
+  "cargo": "Governo federal / Indulto de Natal",
+  "tema": "Governo e Justiça",
+  "impacto": "mix",
+  "rotulo": "Perdão de pena com regras e exclusões",
+  "titulo": "Indulto de Natal assinado: quem pode e quem não pode ter a pena perdoada",
+  "situacao": "Sem investigação nova: é decreto com regras. O Decreto nº 13.218, de 23/12/2026, publicado em edição extra do Diário Oficial, define quem pode ter pena perdoada ou reduzida, com requisitos contados em 25/12/2026 e análise caso a caso por juiz da execução penal. Não é soltura automática.",
+  "defesa": "Posição definida no decreto: ficam de fora condenados por crimes contra a democracia — o que inclui os do 8 de janeiro de 2023 e a tentativa de golpe, grupo do ex-presidente Jair Bolsonaro —, crimes hediondos, tortura, terrorismo, racismo, tráfico de drogas, estupro e crimes sexuais, violência contra a mulher, organização criminosa e milícia, os novos crimes da Lei Antifacção (novidade de 2026), crimes ambientais, abuso de autoridade e, quando a pena passa de 4 anos, corrupção, lavagem de dinheiro e crimes em licitações.",
+  "aconteceu": "O indulto de Natal de 2026 pode beneficiar, entre outros, condenados por crimes sem violência que já cumpriram parte da pena e não tiveram falta grave. Cada caso passa pelo juiz da execução penal, que confere se a pessoa cumpre os requisitos contados em 25/12/2026.",
+  "quem": "O presidente Lula assinou o decreto; os juízes de execução penal analisam caso a caso",
+  "fonte": "UOL Notícias",
+  "reporter": "repórter não informado",
+  "data": "23/12/2026",
+  "link": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/23/lula-assina-indulto-de-natal-e-confirma-exclusao-de-condenados-pelo-81.ghtm",
+  "paga": "Ninguém paga em dinheiro: o custo é do sistema de Justiça analisar cada caso, e a sociedade convive com o perdão de pena de quem cumpre as regras.",
+  "ganha": "Condenados por crimes sem violência que já cumpriram parte da pena sem falta grave, e as famílias deles.",
+  "pobre": "O efeito direto no bolso é pequeno. Para família pobre com parente preso por crime leve, pode significar a pessoa de volta em casa e trabalhando; crimes graves e contra a democracia ficam de fora do perdão."
+ },
+ {
+  "uf": "AP",
+  "cargo": "Ônibus / Macapá (AP)",
+  "tema": "Greve e serviço público",
+  "impacto": "bad",
+  "rotulo": "Greve continua mesmo após acordo",
+  "titulo": "Macapá (AP): greve de ônibus continua mesmo após acordo",
+  "situacao": "Sem condenação: é greve em andamento, mesmo depois de acordo. O acordo de terça-feira, 22/12/2026, previu repasse de R$ 530 mil da prefeitura, sendo R$ 417 mil por determinação do Ministério Público do Trabalho.",
+  "defesa": "Posição dos lados: o sindicato afirma que a dívida com os trabalhadores passa de R$ 1 milhão, com salário de dezembro, parcelas do 13º e vale-alimentação pendentes. A CTMac, pelo presidente Michel Braz, alerta para risco de corte de frota e de funcionários e diz que a prefeitura mantém em dia subsídio, bilhetagem e gratuidades.",
+  "aconteceu": "Em 24/12/2026, 30% dos ônibus da empresa Nova Macapá seguiam parados na garagem, sem previsão de normalização, apesar do acordo de 22/12/2026 com o repasse da prefeitura.",
+  "quem": "Trabalhadores da Nova Macapá mantêm parte da frota parada; prefeitura, CTMac e sindicato são os outros lados",
+  "fonte": "g1 Amapá (republicado)",
+  "reporter": "repórter não informado",
+  "data": "24/12/2026, às 17h54",
+  "link": "https://radiowebparanaensederiubonitopr.suamidia.net/news/viewAuto/nova-macapa-mantem-parte-da-frota-na-garagem-apos-acordo-e-ctmac-alerta-para-corte-de-onibus",
+  "paga": "O passageiro pobre paga esperando mais ou pagando carro por aplicativo, como relatou uma aposentada à reportagem; o trabalhador também paga, com salário e vale pendentes segundo o sindicato.",
+  "ganha": "Por enquanto, ninguém ganha: nem passageiro, nem trabalhador, nem empresa.",
+  "pobre": "Quem depende do ônibus em Macapá perde tempo, pode faltar ao trabalho e gasta com transporte por aplicativo o dinheiro que faria falta na comida e no remédio."
+ },
+ {
+  "uf": "MG/SC",
+  "cargo": "Rodoviários / Uberaba (MG) e Grande Florianópolis (SC)",
+  "tema": "Greve e transporte",
+  "impacto": "good",
+  "rotulo": "Trégua de Natal: ônibus circulando",
+  "titulo": "Trégua de Natal nos ônibus em Uberaba (MG) e na Grande Florianópolis (SC)",
+  "situacao": "Sem condenação: é greve suspensa nas festas, sem acordo definitivo. Em Uberaba, a Transube confirma que não houve acordo final; na Grande Florianópolis, a suspensão vale até 04/01/2027 e a paralisação pode voltar em janeiro se não houver avanço.",
+  "defesa": "Posição dos lados: em Uberaba, a categoria pede reajuste de 12,06%, tíquete unificado, jornada de 7h20, escala 5x2 e fim da dupla pegada. Na Grande Florianópolis, o impasse é a redistribuição de horas na escala 5x2: o sindicato fala em jornada diária de 6h20 para 7h36; empresas e prefeitura dizem que a semana de 38 horas está mantida.",
+  "aconteceu": "Em Uberaba (MG), o sindicato Sintracol suspendeu a greve na quarta-feira, 23/12/2026, e os ônibus voltaram a circular normalmente na quinta, 24/12/2026, durante as festas. Na Grande Florianópolis (SC), os trabalhadores do Sintraturb decidiram em assembleia em 23/12/2026 suspender a greve até 04/01/2027; mais de 240 mil passageiros usam o transporte por dia na região.",
+  "quem": "Os sindicatos Sintracol (Uberaba) e Sintraturb (Grande Florianópolis) suspenderam as greves; empresas e prefeituras seguem na negociação",
+  "fonte": "Uberaba.com.br",
+  "reporter": "repórter não informado",
+  "data": "24/12/2026",
+  "link": "https://www.uberaba.com.br/noticias/greve-onibus-uberaba-suspensa-fim-de-ano/",
+  "link2": "https://giroemsampa.com.br/santa-catarina/trabalhadores-do-transporte-coletivo-suspendem-greve-na-grande-florianopolis/amp/",
+  "link2rotulo": "Grande Florianópolis: conferir também no Giro em Sampa, 24/12/2026, repórter não informado",
+  "paga": "Empresas e, conforme o contrato, o poder público podem arcar com o reajuste que sair da negociação; o trabalhador espera o acordo.",
+  "ganha": "O passageiro das duas regiões, que volta a ter ônibus nas festas de fim de ano.",
+  "pobre": "Ônibus normal no Natal ajuda quem não tem carro a trabalhar, visitar a família e não gastar com transporte alternativo. Fica o risco de a greve voltar em janeiro se a negociação não avançar."
+ }
+];
+/* Alíquota geral (modal) do ICMS por estado, vigente em 2026.
+   Regra geral: produto específico pode ter alíquota própria no estado.
+   RJ: 20% de ICMS + 2% de fundo de combate à pobreza = 22% de carga geral. */
+var ICMS={AC:"19%",AL:"20,5%",AP:"18%",AM:"20%",BA:"20,5%",CE:"20%",DF:"20%",ES:"17%",GO:"19%",MA:"23%",MT:"17%",MS:"17%",MG:"18%",PA:"19%",PB:"20%",PR:"19,5%",PE:"20,5%",PI:"22,5%",RJ:"20% + 2% do fundo de combate à pobreza (carga geral de 22%)",RN:"20%",RS:"17%",RO:"19,5%",RR:"20%",SC:"17%",SP:"18%",SE:"19%",TO:"20%"};
+function brl(v){return v==null?"—":"R$ "+v.toFixed(2).replace(".",",")}
+function nomeUF(uf){if(uf==="BR")return "Brasil todo";if(uf==="MG/SC")return "Minas Gerais (MG) e Santa Catarina (SC)";for(var i=0;i<ESTADOS.length;i++){if(ESTADOS[i][0]===uf)return ESTADOS[i][1]+" ("+uf+")"}return uf}
+var sel=document.getElementById("selEstado");
+ESTADOS.forEach(function(e){var o=document.createElement("option");o.value=e[0];o.textContent=e[1]+" ("+e[0]+") — capital "+e[2];sel.appendChild(o)});
+sel.value="MG";
+var verTodas=false;
+function painel(uf){
+  var e=null;ESTADOS.forEach(function(x){if(x[0]===uf)e=x});if(!e)return;
+  var html="<h2 style='margin-top:20px'>Gasolina em "+e[1]+"</h2>";
+  if(e[3]==null){
+    html+="<p class='mut'>Nesta edição não entrou a média da capital "+e[2]+" na síntese da ANP que consultamos, então não mostramos preço inventado para "+e[1]+". Vale a referência do Brasil todo, logo abaixo do painel: gasolina R$ 6,45, etanol R$ 4,38, diesel S10 R$ 7,05 e botijão R$ 116,06, na semana de 13/12 a 19/12/2026.</p>";
+  }else{
+    var dif=e[3]-6.45;
+    var difTxt=Math.abs(dif)<0.005?"igual à média do Brasil":(dif>0?brl(dif)+" acima da média do Brasil":brl(-dif)+" abaixo da média do Brasil");
+    html+="<p class='mut'>Semana de 13/12 a 19/12/2026 (ANP, edição nº 51/2026). Valores são a <strong>média da capital, "+e[2]+"</strong>, como referência do estado — não é a média de "+e[1]+" inteiro. Gasolina "+difTxt+" (Brasil: R$ 6,45).</p>"+
+     "<div class='grid'>"+
+     "<div class='card'><div class='nome'>Gasolina / litro</div><div class='val'>"+brl(e[3])+"</div></div>"+
+     "<div class='card'><div class='nome'>Etanol / litro</div><div class='val'>"+brl(e[4])+"</div></div>"+
+     "<div class='card'><div class='nome'>Diesel S10 / litro</div><div class='val'>"+brl(e[5])+"</div></div>"+
+     "<div class='card'><div class='nome'>Botijão 13 kg</div><div class='val'>"+brl(e[6])+"</div></div></div>"+
+     "<p style='margin-top:12px'>Encher um tanque de 50 litros em "+e[2]+" custa, na média, <strong>"+brl(e[3]*50)+"</strong>.</p>";
+    if(uf==="MG")html+="<p><strong>Atenção em Minas:</strong> em Belo Horizonte, o botijão subiu 4,03% na semana, para "+brl(e[6])+".</p>";
+  }
+  html+="<p style='margin-top:12px'><strong>ICMS geral em "+e[1]+": "+ICMS[uf]+".</strong> É a alíquota regra geral de 2026: num produto de R$ 100 tributado por essa regra, o imposto já vem embutido no preço. Produto específico pode ter alíquota própria. <a href='#impostos'>Entender alíquota, ICMS, PIS, Cofins, CBS, IBS e ISS</a>.</p>";
+  document.getElementById("painelEstado").innerHTML=html;
+}
+function render(){
+  var uf=sel.value;
+  var lista=verTodas?NOTICIAS.slice():NOTICIAS.filter(function(n){return n.uf===uf||n.uf==="BR"||n.uf.split("/").indexOf(uf)>=0});
+  var doEstado=NOTICIAS.filter(function(n){return n.uf===uf||n.uf.split("/").indexOf(uf)>=0}).length;
+  document.getElementById("contagem").textContent=verTodas
+    ? lista.length+" ficha(s) verificada(s) de todos os estados e do Brasil todo, da edição de sexta-feira, 25/12/2026, Natal, com fichas verificadas de 24/12/2026."
+    : lista.length+" ficha(s) verificada(s) para "+nomeUF(uf)+" — "+doEstado+" do estado, mais o que é do Brasil todo e atinge todo mundo.";
+  document.getElementById("vazio").hidden=!(doEstado===0&&!verTodas);
+  document.getElementById("lista").innerHTML=lista.map(function(n){
+    var extra=n.link2?"<br><a href='"+n.link2+"' target='_blank' rel='noopener'>"+n.link2rotulo+"</a>":"";
+    return "<article class='noticia'>"+
+    "<p class='data'>Data da notícia: "+n.data+"</p>"+
+    "<p class='tags'>"+nomeUF(n.uf)+" · "+n.cargo+" · "+n.tema+" · <span class='"+n.impacto+"'>"+n.rotulo+"</span></p>"+
+    "<h3>"+n.titulo+"</h3>"+
+    "<div class='defesa'><p><b class='lbl'>Situação jurídica — leia primeiro</b>"+n.situacao+"</p>"+
+    "<p style='margin-top:10px'><b class='lbl'>Defesa / posição dos lados</b>"+n.defesa+"</p></div>"+
+    "<p><b>O que aconteceu:</b> "+n.aconteceu+"</p>"+
+    "<div class='ficha'><p><b>Quem fez:</b> "+n.quem+"</p></div>"+
+    "<p class='fonte'>Quem noticiou: <strong>"+n.fonte+"</strong> · Repórter: "+n.reporter+" · Data: "+n.data+"<br><a href='"+n.link+"' target='_blank' rel='noopener'>Conferir na fonte original</a>"+extra+"</p>"+
+    "<div class='ficha'><p><b>Quem paga:</b> "+n.paga+"</p>"+
+    "<p><b>Quem ganha:</b> "+n.ganha+"</p>"+
+    "<p><b>Efeito no mais pobre:</b> "+n.pobre+"</p></div></article>";
+  }).join("");
+}
+sel.addEventListener("change",function(){verTodas=false;painel(sel.value);render()});
+document.getElementById("verTodas").addEventListener("click",function(){verTodas=true;render()});
+painel("MG");render();
+/* Conferência de edição nova: ao abrir, ao puxar, no botão e a cada 5 minutos.
+   Só troca a página se o marcador encontrado for de uma edição mais nova que a da tela.
+   Resposta sem marcador ou com edição mais antiga NÃO conta como "sem novidade":
+   a última edição verificada continua na tela, com fonte e data visíveis. */
+var EDICAO="2026-12-25T09:57-03:00";
+var EDICAO_ROTULO="25/12/2026, sexta-feira, Natal (fichas verificadas da edição de 24/12/2026, com a data de cada notícia visível)";
+var INTERVALO=5*60*1000;
+var ultimaConferencia=null, conferindo=false, timerConf=null;
+function fmtDataHora(d){
+  function z(n){return (n<10?"0":"")+n}
+  return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" às "+z(d.getHours())+":"+z(d.getMinutes())+":"+z(d.getSeconds());
+}
+function agendarProxima(){
+  if(timerConf)clearTimeout(timerConf);
+  timerConf=setTimeout(function(){conferir("conferência automática de 5 em 5 minutos")},INTERVALO);
+  document.getElementById("proximaConf").textContent="Próxima conferência automática: "+fmtDataHora(new Date(Date.now()+INTERVALO))+".";
+}
+function mostrarConferencia(msg){
+  ultimaConferencia=new Date();
+  document.getElementById("ultimaConf").textContent=fmtDataHora(ultimaConferencia);
+  document.getElementById("statusConf").textContent=msg;
+  agendarProxima();
+}
+function conferir(motivo){
+  if(conferindo)return; conferindo=true;
+  var btn=document.getElementById("btnConferir");
+  btn.disabled=true; btn.textContent="Conferindo…";
+  document.getElementById("statusConf").textContent="Conferindo agora se saiu edição nova verificada… Enquanto isso, continua na tela a edição de "+EDICAO_ROTULO+", com fonte e data em cada notícia.";
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var limite=ctrl?setTimeout(function(){ctrl.abort()},12000):null;
+  function fim(msg){
+    if(limite)clearTimeout(limite);
+    conferindo=false; btn.disabled=false; btn.textContent="Conferir agora";
+    mostrarConferencia(msg);
+  }
+  var url=window.location.href.split("#")[0];
+  url+=(url.indexOf("?")>=0?"&":"?")+"_conf="+Date.now();
+  var opcoes={cache:"no-store"};
+  if(ctrl)opcoes.signal=ctrl.signal;
+  fetch(url,opcoes).then(function(r){
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.text();
+  }).then(function(html){
+    var m=html.match(/OLHO_NO_PODER_EDICAO=([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:+\-]+)/);
+    if(!m){
+      fim("Tentei conferir agora ("+motivo+"), mas a resposta não trouxe o marcador da edição, então não dá para confirmar se há novidade. Continua na tela a última edição verificada, de "+EDICAO_ROTULO+", com fonte e data em cada notícia — nada de ontem disfarçado de hoje.");
+      return;
+    }
+    var encontrada=Date.parse(m[1]), atual=Date.parse(EDICAO);
+    if(encontrada>atual){
+      fim("Saiu uma edição nova verificada. Atualizando a página agora para mostrar a edição mais recente, com fonte e data em cada notícia.");
+      setTimeout(function(){
+        var destino=window.location.href.split("#")[0];
+        destino+=(destino.indexOf("?")>=0?"&":"?")+"_conf="+Date.now();
+        window.location.replace(destino);
+      },600);
+    }else if(encontrada<atual){
+      fim("Conferi agora ("+motivo+") e encontrei uma cópia mais antiga da página, então não troquei nada: continua na tela a edição mais recente que você já está vendo, de "+EDICAO_ROTULO+", com fonte e data em cada notícia.");
+    }else{
+      fim("Conferi agora ("+motivo+"): sem novidade verificada além desta edição de "+EDICAO_ROTULO+". A última edição continua na tela, com a data de cada notícia visível — nada de ontem disfarçado de hoje.");
+    }
+  }).catch(function(){
+    fim("Não consegui conferir agora (sem conexão, demora na resposta ou página aberta fora do site). Continua valendo a última edição verificada, de "+EDICAO_ROTULO+", com fonte e data em cada notícia. Tente de novo no botão acima.");
+  });
+}
+function conferirSeVenceu(motivo){
+  if(ultimaConferencia&&(Date.now()-ultimaConferencia.getTime())>=INTERVALO)conferir(motivo);
+}
+document.getElementById("btnConferir").addEventListener("click",function(){conferir("botão Conferir agora")});
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)conferirSeVenceu("volta para a página depois de 5 minutos ou mais");
+});
+window.addEventListener("pageshow",function(){conferirSeVenceu("volta para a página depois de 5 minutos ou mais")});
+window.addEventListener("online",function(){conferir("internet voltou")});
+var toqueY=null;
+var pullHint=document.getElementById("pullHint");
+function esconderPull(){pullHint.hidden=true;pullHint.textContent="";toqueY=null}
+document.addEventListener("touchstart",function(e){
+  toqueY=(window.scrollY<=0&&e.touches.length===1)?e.touches[0].clientY:null;
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(toqueY===null||e.touches.length!==1)return;
+  var dy=e.touches[0].clientY-toqueY;
+  if(dy>24){
+    pullHint.hidden=false;
+    pullHint.textContent=dy>90?"Solte para conferir se saiu edição nova":"Puxe mais um pouco para conferir edição nova";
+  }else{
+    pullHint.hidden=true;
+  }
+},{passive:true});
+document.addEventListener("touchend",function(e){
+  var puxou=toqueY!==null&&e.changedTouches.length===1&&(e.changedTouches[0].clientY-toqueY)>90;
+  esconderPull();
+  if(puxou)conferir("puxar para atualizar");
+},{passive:true});
+document.addEventListener("touchcancel",esconderPull,{passive:true});
+conferir("abertura da página");
+</script>
+</body>
+</html>
